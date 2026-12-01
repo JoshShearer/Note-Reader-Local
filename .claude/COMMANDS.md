@@ -31,7 +31,7 @@ as a `/COMMANDS` command.
 | `/orient` | **Start of session** - git state, sync, stale branches, deploy-slot staleness, open issues, next action | - |
 | `/create-issue` | Create an issue from conversation, carrying the `srs.md` requirement ID and a real repro | to Todo |
 | `/start-issue` | Start work - branch, context, the AGENTS.md rules for the area being touched | to In Progress |
-| `/ship` | Gates, constraint audit, adversarial pass, commit, push, PR with an Obsidian test plan | stays In Progress + PR comment |
+| `/ship-pr` | Gates, constraint audit, adversarial pass, commit, push, PR with an Obsidian test plan | stays In Progress + PR comment |
 | `/test-issue` | Triage the PR's CI result - measure whether a red check is this branch's fault, one repair attempt, merge-readiness verdict | - (comments) |
 | `/verify` | Run the real gates, deploy, drive Obsidian, post what was actually observed | - (comments) |
 | `/finish` | **End of cycle** - delete branch, sync, close, correct any doc the fix invalidated | to Done |
@@ -46,8 +46,8 @@ never deploys.
 
 | Command | Purpose |
 |---|---|
-| `/critique` | Adversarial review scored against this codebase's real failure modes; writes a verdict `/ship` reads |
-| `/check-constraints` | Mechanical pass over the 14 non-negotiables in `AGENTS.md`; a BLOCK stops `/ship` |
+| `/critique` | Adversarial review scored against this codebase's real failure modes; writes a verdict `/ship-pr` reads |
+| `/check-constraints` | Mechanical pass over the 14 non-negotiables in `AGENTS.md`; a BLOCK stops `/ship-pr` |
 | `/spec-check` | Map the tree against `srs.md` and report what moved from the recorded baseline |
 | `/update-docs` | Diff `AGENTS.md`, `srs.md` and `CONTEXT.md` against reality after a merge |
 
@@ -63,7 +63,7 @@ never deploys.
 ## The normal cycle
 
 ```
-/orient -> /create-issue -> /start-issue -> ...work... -> /ship -> /verify -> merge -> /finish -> /update-docs
+/orient -> /create-issue -> /start-issue -> ...work... -> /ship-pr -> /verify -> merge -> /finish -> /update-docs
                                                                 \
                                                                  -> /test-issue, if the PR's CI went red
 ```
@@ -103,7 +103,7 @@ to git-only and prints what it would have sent.
 The workspace, team, statuses and labels were verified on 2026-09-28 and are recorded in
 `linear.md`. Two findings from that pass are worth knowing:
 
-- **This team has no `In Review` status.** The conditional fallback in `/ship` and `/verify`
+- **This team has no `In Review` status.** The conditional fallback in `/ship-pr` and `/verify`
   is load-bearing, not defensive.
 - **The team key is `NRL`.** Linear auto-derived `NOT` from the team name; it was renamed.
 
