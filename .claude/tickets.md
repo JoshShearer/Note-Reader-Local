@@ -97,8 +97,8 @@ name at call time; ids are recorded so a mismatch is debuggable, not so they can
 
 ### There is no `In Review`, confirmed
 
-None of the six is `In Review`. `/ship` would otherwise set a status that does not exist and
-`/verify` would filter on it and find nothing. So `/ship` leaves the issue **In Progress** and
+None of the six is `In Review`. `/ship-pr` would otherwise set a status that does not exist and
+`/verify` would filter on it and find nothing. So `/ship-pr` leaves the issue **In Progress** and
 posts the PR link as a comment; the open PR is the review signal, and `/verify` accepts **In
 Progress with an open PR** as the pre-merge state. Adding an `In Review` state in Linear (and a
 row above) restores the intended flow with no command edits.

@@ -1,0 +1,1 @@
+../claude-workflow/core/commands/ship-pr.md

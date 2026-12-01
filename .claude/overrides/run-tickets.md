@@ -8,7 +8,7 @@ in `deploy.mjs`; `SLOT=<vault>/.obsidian/plugins/local-tts-reader`.
 
 | Fact | Consequence |
 |---|---|
-| **One deploy slot.** `npm run deploy` writes one fixed plugin folder in the owner's vault. | `.claude/deploy.lock/` in the primary binds `/run-tickets` lanes only. Interactive sessions (`/verify`, `/ship`, `/worktrees`) check it and never deploy while it is held, but never take it. A lane that cannot take it skips the deploy and says so; never wait. |
+| **One deploy slot.** `npm run deploy` writes one fixed plugin folder in the owner's vault. | `.claude/deploy.lock/` in the primary binds `/run-tickets` lanes only. Interactive sessions (`/verify`, `/ship-pr`, `/worktrees`) check it and never deploy while it is held, but never take it. A lane that cannot take it skips the deploy and says so; never wait. |
 | **A deploy is not live until Obsidian restarts.** On 2026-09-28 two tickets were "passed" against a stale in-memory build after an in-app reload. | A run never starts, stops or restarts Obsidian, so a lane can **never** claim `VERIFIED IN OBSIDIAN`. No lane deploys or drives Obsidian (see "Taking the target"), and the end-of-run report tells the owner to fully quit and relaunch Obsidian. |
 | **Linear is `linear-nrl`, team `NRL`.** | Never call `linear-rea`, which is another workspace. |
 | **Reproduced defects are listed** in `docs/agent-history.md` "Known state", with exact triggering inputs. | Triage copies a known defect's repro into `reproduction` rather than asking for one. |
