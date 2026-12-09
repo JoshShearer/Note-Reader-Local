@@ -21,7 +21,17 @@ import { type SkipPattern, skipPatternRanges } from "./skipPatterns";
  */
 
 const MAX_CHUNK_CHARS = 220;
-const MIN_CHUNK_CHARS = 40;
+/**
+ * A piece shorter than this folds into the one after it.
+ *
+ * It exists to repair false splits such as "Dr." or "e.g." and to keep a bare
+ * "Yes." from being synthesised alone. It is deliberately small: every sentence
+ * above it is its own chunk, because a chunk is also what the reader sees as a
+ * "section" - counted, previewed, skipped to and highlighted one at a time.
+ * Folding sentences up to 40 characters together, as this once did, made four
+ * short sentences read as a single section.
+ */
+const MIN_CHUNK_CHARS = 8;
 
 // U+FE0F (variation selector 16) is a lone alternative rather than a class
 // member: inside a class lint reads it as a combining mark that could merge with
@@ -2880,7 +2890,7 @@ function mergeShort(pieces: Piece[], ctx: SegmentContext): SpeechChunk[] {
 	for (const piece of pieces) {
 		const chunk = piece.chunk;
 		const prev = out[out.length - 1];
-		if (prev && piece.legacyOpen && chunk.text.length < MIN_CHUNK_CHARS) {
+		if (prev && piece.legacyOpen && prev.text.length < MIN_CHUNK_CHARS) {
 			// The join inserts a space that exists in neither input, so the
 			// offset map needs an entry for it too. Without this every position
 			// after the join shifts by one and highlights land mid-word.
@@ -7050,13 +7060,19 @@ function extractChunksPass(source: string, opts: ExtractOptions, src: SegmenterS
 	const userSpans = shared.userSpans ?? [];
 	// Offsets of the footnote characters the `%%` block lines emit (NRL-212).
 	const keptFootnote = new Set<number>();
+	let blockCount = 0;
 	const speak = (text: string, index: number[], start: number, blockType: BlockType): SpeechChunk[] => {
 		const kept = hiddenSpans.length === 0 ? { text, index } : dropHiddenText(text, index, hiddenSpans, keptFootnote.size === 0 ? undefined : (o) => keptFootnote.has(o), strictSpans);
 		const pieces = splitSentences(kept.text, kept.index, start, segmentCtx, blockType);
 		// `{{note}}.` leaves a bare `.`, which is not worth an utterance. Asked only
 		// of text a user pattern cut, so no other note's chunks change.
-		if (userSpans.length === 0 || !index.some((o) => inSpans(userSpans, o))) return pieces;
-		return pieces.filter((piece) => /[\p{L}\p{N}\p{S}]/u.test(piece.text));
+		const out = userSpans.length === 0 || !index.some((o) => inSpans(userSpans, o))
+			? pieces
+			: pieces.filter((piece) => /[\p{L}\p{N}\p{S}]/u.test(piece.text));
+		// Every call is one block of the note: its sentences are one paragraph.
+		const block = blockCount++;
+		for (const chunk of out) chunk.paragraph = block;
+		return out;
 	};
 	// Whether the renderer opens a `%%` block on each line, where that answer may
 	// overrule ours: our block opener on a line stands only where the renderer
