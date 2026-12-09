@@ -1,0 +1,1 @@
+../../.claude/claude-workflow/core/opencode/claude-workflow.js

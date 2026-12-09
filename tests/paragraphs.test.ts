@@ -50,7 +50,7 @@ console.log("numbered blocks");
 console.log("the extractor numbers blocks");
 {
 	const note = "First sentence of the paragraph." + "\n" + "  Second sentence, indented." + "\n\n" + "A separate paragraph follows here.";
-	const real = extractChunks(note, {} as never, platformSegmenters, "n.md");
+	const real = extractChunks(note, { skipPatterns: [] } as never, platformSegmenters, "n.md");
 	check("three sentences", real.length === 3, String(real.length));
 	check("an indented wrapped line stays in its paragraph", !startsParagraph(real, 1), JSON.stringify(real.map((c) => c.paragraph)));
 	check("the next block is another", startsParagraph(real, 2));

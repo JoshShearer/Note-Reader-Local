@@ -47,6 +47,7 @@ console.log("readSelection chunk clipping");
 			skipFrontmatter: true,
 			speakImageAlt: true,
 			speakEmbeds: true,
+			skipPatterns: [],
 			locale: "en",
 		},
 		platformSegmenters,
@@ -104,6 +105,7 @@ console.log("readSelection chunk clipping");
 			skipFrontmatter: true,
 			speakImageAlt: true,
 			speakEmbeds: true,
+			skipPatterns: [],
 			locale: "en",
 		},
 		platformSegmenters,
@@ -137,6 +139,7 @@ console.log("readSelection chunk clipping");
 			skipFrontmatter: true,
 			speakImageAlt: true,
 			speakEmbeds: true,
+			skipPatterns: [],
 			locale: "en",
 		},
 		platformSegmenters,
@@ -194,6 +197,7 @@ console.log("readSelection chunk clipping");
 			skipFrontmatter: true,
 			speakImageAlt: true,
 			speakEmbeds: true,
+			skipPatterns: [],
 			locale: "en",
 		},
 		platformSegmenters,
@@ -225,6 +229,7 @@ const NRL57_OPTIONS = {
 	skipFrontmatter: true,
 	speakImageAlt: true,
 	speakEmbeds: true,
+	skipPatterns: [],
 	locale: "en",
 } as const;
 
@@ -445,6 +450,7 @@ console.log("NRL-47 clipWordSpans");
 			skipFrontmatter: true,
 			speakImageAlt: true,
 			speakEmbeds: false,
+			skipPatterns: [],
 			locale: "en",
 		},
 		platformSegmenters,
@@ -555,7 +561,7 @@ function fakePort(): RecordingPort {
 console.log("a cursor at the end of a line plays that line's last sentence");
 {
 	const note = "First one here. Second one here.\nThird one here.";
-	const cs = extractChunks(note, {} as never, platformSegmenters, "n.md");
+	const cs = extractChunks(note, { skipPatterns: [] } as never, platformSegmenters, "n.md");
 	const startOf = (position: number): number => {
 		const at = cursorStartOffset(cs, note, position);
 		return cs.findIndex((c) => c.sourceEnd > at);

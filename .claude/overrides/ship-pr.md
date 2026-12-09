@@ -1,4 +1,4 @@
-# /ship override - Local TTS Reader
+# /ship-pr override - Local TTS Reader
 
 ## Step 4: gates
 

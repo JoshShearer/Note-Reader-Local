@@ -906,24 +906,6 @@ export default class LocalTtsReaderPlugin extends Plugin {
 		});
 	}
 
-	/** The extraction options as the settings currently have them. */
-	private extractOptions(): ExtractOptions {
-		return {
-			stripTags: this.settings.skipTags,
-			speakUrls: this.settings.speakUrls,
-			skipCodeBlocks: this.settings.skipCodeBlocks,
-			skipInlineCode: this.settings.skipInlineCode,
-			skipTables: this.settings.skipTables,
-			skipHeadings: this.settings.skipHeadings,
-			skipFrontmatter: this.settings.skipFrontmatter,
-			speakImageAlt: this.settings.speakImageAlt,
-			speakEmbeds: this.settings.speakEmbeds,
-			// Not a setting: the UI language, which is what the segmenters are
-			// built with. appLocale() never throws and falls back to "en".
-			locale: appLocale(),
-		};
-	}
-
 	/**
 	 * Which section a read of the open note would start with, without reading.
 	 *
@@ -1262,6 +1244,25 @@ export default class LocalTtsReaderPlugin extends Plugin {
 				signal,
 			);
 		}
+	}
+
+	/** One place, so the three read commands cannot extract with different options. */
+	private extractOptions(): ExtractOptions {
+		return {
+			stripTags: this.settings.skipTags,
+			speakUrls: this.settings.speakUrls,
+			skipCodeBlocks: this.settings.skipCodeBlocks,
+			skipInlineCode: this.settings.skipInlineCode,
+			skipTables: this.settings.skipTables,
+			skipHeadings: this.settings.skipHeadings,
+			skipFrontmatter: this.settings.skipFrontmatter,
+			speakImageAlt: this.settings.speakImageAlt,
+			speakEmbeds: this.settings.speakEmbeds,
+			skipPatterns: this.settings.skipPatterns,
+			// Not a setting: the UI language, which is what the segmenters are
+			// built with. appLocale() never throws and falls back to "en".
+			locale: appLocale(),
+		};
 	}
 
 	/**
