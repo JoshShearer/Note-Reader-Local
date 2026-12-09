@@ -446,7 +446,8 @@ These are design-level, not bugs, and they shape any new work:
   runts where the straight-quoted form is one chunk. **Legacy-only merging**:
   `mergeShort` may erase only a
   boundary the regex also found, because ICU's CJK sentences are 6 or 7 characters, all
-  below the 40-character merge floor, so an unguarded merge folds them back into one
+  below the merge floor (8 characters since ADR 0009's sentence-is-a-section amendment,
+  40 before it), so an unguarded merge folds them back into one
   chunk and undoes the whole thing. And **one floor, one measurement**, in
   `splitOversized`: the space branch and the word branch are floored at half the cap,
   and they must also measure the same thing, because the space branch cuts *at* a space
